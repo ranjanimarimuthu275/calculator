@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b18">
+    <title>Nova - Premium Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="calculator">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div>
+                    <h1>NOVA</h1>
+                    <span>SMART CALCULATOR</span>
+                </div>
+            </div>
+
+            <button class="icon-btn" id="themeToggle"
+                    aria-label="Switch theme" title="Switch theme">
+                ☀
+            </button>
+        </header>
+
+        <div class="mode-bar">
+            <div class="mode-switch">
+                <button class="mode-btn active" id="standardMode">
+                    Standard
+                </button>
+                <button class="mode-btn" id="scientificMode">
+                    Scientific
+                </button>
+                <span class="mode-indicator" id="modeIndicator"></span>
+            </div>
+            <span class="angle-mode" id="angleMode">DEG</span>
+        </div>
+
+        <section class="display" aria-label="Calculator display">
+            <div class="display-top">
+                <span id="memoryIndicator"></span>
+                <button id="copyBtn" class="copy-btn"
+                        aria-label="Copy result" title="Copy result">
+                    ⧉
+                </button>
+            </div>
+
+            <div class="expression" id="expression"
+                 aria-live="polite">0</div>
+
+            <div class="result-row">
+                <span class="equals-label">=</span>
+                <div class="result" id="result"
+                     aria-live="polite">0</div>
+            </div>
+
+            <div class="error-message" id="errorMessage"
+                 role="alert"></div>
+        </section>
+
+        <section class="scientific-panel" id="scientificPanel"
+                 aria-label="Scientific functions" hidden>
+
+            <button class="key scientific" data-action="function"
+                    data-value="sin(">sin</button>
+            <button class="key scientific" data-action="function"
+                    data-value="cos(">cos</button>
+            <button class="key scientific" data-action="function"
+                    data-value="tan(">tan</button>
+            <button class="key scientific" data-action="function"
+                    data-value="log(">log</button>
+            <button class="key scientific" data-action="function"
+                    data-value="ln(">ln</button>
+
+            <button class="key scientific" data-action="function"
+                    data-value="sqrt(">√</button>
+            <button class="key scientific" data-action="square">x²</button>
+            <button class="key scientific" data-action="cube">x³</button>
+            <button class="key scientific" data-action="operator"
+                    data-value="^">xʸ</button>
+            <button class="key scientific" data-action="factorial">n!</button>
+
+            <button class="key scientific" data-action="constant"
+                    data-value="pi">π</button>
+            <button class="key scientific" data-action="constant"
+                    data-value="e">e</button>
+            <button class="key scientific" data-action="parenthesis"
+                    data-value="(">(</button>
+            <button class="key scientific" data-action="parenthesis"
+                    data-value=")">)</button>
+            <button class="key scientific" data-action="angle">DEG</button>
+        </section>
+
+        <section class="memory-panel" aria-label="Memory functions">
+            <button class="memory-key" data-action="memory"
+                    data-value="MC">MC</button>
+            <button class="memory-key" data-action="memory"
+                    data-value="MR">MR</button>
+            <button class="memory-key" data-action="memory"
+                    data-value="M+">M+</button>
+            <button class="memory-key" data-action="memory"
+                    data-value="M-">M-</button>
+        </section>
+
+        <section class="keypad" aria-label="Calculator keys">
+
+            <button class="key utility" data-action="clear">AC</button>
+            <button class="key utility" data-action="delete"
+                    aria-label="Delete last character">⌫</button>
+            <button class="key utility" data-action="percent">%</button>
+            <button class="key operator" data-action="operator"
+                    data-value="/">÷</button>
+
+            <button class="key number" data-action="number"
+                    data-value="7">7</button>
+            <button class="key number" data-action="number"
+                    data-value="8">8</button>
+            <button class="key number" data-action="number"
+                    data-value="9">9</button>
+            <button class="key operator" data-action="operator"
+                    data-value="*">×</button>
+
+            <button class="key number" data-action="number"
+                    data-value="4">4</button>
+            <button class="key number" data-action="number"
+                    data-value="5">5</button>
+            <button class="key number" data-action="number"
+                    data-value="6">6</button>
+            <button class="key operator" data-action="operator"
+                    data-value="-">−</button>
+
+            <button class="key number" data-action="number"
+                    data-value="1">1</button>
+            <button class="key number" data-action="number"
+                    data-value="2">2</button>
+            <button class="key number" data-action="number"
+                    data-value="3">3</button>
+            <button class="key operator" data-action="operator"
+                    data-value="+">+</button>
+
+            <button class="key utility" data-action="sign">+/−</button>
+            <button class="key number" data-action="number"
+                    data-value="0">0</button>
+            <button class="key number" data-action="decimal">.</button>
+            <button class="key equals" data-action="calculate">=</button>
+
+        </section>
+
+        <footer class="footer">
+            <div class="history-heading">
+                <div>
+                    <span class="history-icon">◷</span>
+                    <strong>Recent History</strong>
+                </div>
+                <button id="clearHistory">Clear all</button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <p class="empty-history">Your calculations will appear here.</p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>POWERED BY NOVA</span>
+                <span>PRECISION • SIMPLICITY</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="toast" id="toast" role="status"
+         aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
